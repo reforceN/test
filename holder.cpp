@@ -9,6 +9,7 @@ using namespace std;
 
 HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
 
+//config
 
 int x[] = {330,394,457};
 int y[] = {978,978,978};
@@ -22,13 +23,15 @@ int messageBar[] = {368, 1046};
 int sendButtom[] = {688,1046};
 
 int basementChannelCord[] = {115, 472};
-int starboardChannelCord[] = {124, 472};
+int starboardChannelCord[] = {124, 497};
 
 bool hasCooldownReducer = false;
-bool areWeOnAnEvent = false;
+int sdropCooldown = 8;
+
+//
 
 int temp = 0;
-const string webhook_url = "";
+const string webhook_url = "redacted";
 
 
 void stc(int color) {
@@ -140,7 +143,7 @@ void starboardCard(){
     mouseClick(starboardChannelCord[0],starboardChannelCord[1]);
     Sleep(1500);
     viewCard();
-    Sleep(1000);
+    Sleep(4500);
     mouseClick(basementChannelCord[0],basementChannelCord[1]);
     Sleep(1500);
 }
@@ -170,7 +173,7 @@ bool try_finding_a_good_card_and_grab(){
             dp = true;
             log("clanker thinks this card is better",true);
             WebhookMessage("<@744095326121754683> i found a card above 100 wishlist!!yayyyy");
-            Sleep(5000);
+            Sleep(5500);
             tagCard("INV");
             Sleep(1000);
             starboardCard();
@@ -210,7 +213,9 @@ void CheckForPauseAndResume(){
         WebhookMessage("[sys] Paused with the purple thing..");
         log("Paused with the purple thing..",true);
         while(true){
-           Sleep(30*1000);
+           SetCursorPos(100,100); 
+           Sleep(20*1000);
+           SetCursorPos(100,100);
 
            COLORREF color = GetPixel(hdc,squareCord[0],squareCord[1]);
 
@@ -242,7 +247,6 @@ int main(){
 
     int sdTimes = 0;
     int cardsAbove100wl = 0;
-    int sdropCooldown = 8;
     ll t = time(0);
     string temptext = "";
 
@@ -259,7 +263,7 @@ int main(){
 
         cout<<"time elapsed: "<<time(0)-t<<" seconds, "<<float((time(0)-t)/60.0f)<<" minutes, "<<float(((time(0)-t)/60.0f)/60.0f)<<" hours.\n";
 
-        temptext = "i did sd " + to_string(sdTimes+1) + " times hehehehe";
+        temptext = "SD: " + to_string(sdTimes+1);
         WebhookMessage(temptext);
 
         CheckForPauseAndResume();
@@ -280,7 +284,7 @@ int main(){
             cardsAbove100wl++;
         }
 
-        Sleep(1000);
+        Sleep(2500);
 
         Sleep((sdropCooldown*60*1000)-6000);
 
